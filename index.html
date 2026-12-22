@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Шар за шаром — ремонт поетапно</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#top">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="6" fill="#2a7fba" />
+        <path d="M9 9h4.5v16H9zM17.75 9h4.5v16h-4.5zM26.5 9h4.5v16h-4.5z" fill="#fff" />
+        <rect x="9" y="27" width="22" height="2.6" fill="#dfe6ec" />
+        <rect x="9" y="30.6" width="22" height="2.6" fill="#8fa0b0" />
+      </svg>
+      <span class="lt">Шар за шаром<small>ремонт поетапно</small></span>
+    </a>
+    <button id="menuButton" aria-label="Меню">Меню</button>
+    <nav id="mainNav">
+      <a href="#top">Головна</a><a href="#tech">Технології</a><a href="#plan">Порядок</a><a
+        href="#calc">Калькулятор</a><a href="#styles">Стилі</a><a href="#contact">Контакти</a>
+    </nav>
+    <button id="themeToggle" class="tb" aria-label="Змінити тему">☾</button>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Ремонт складається з шарів. Порядок шарів вирішує все</h1>
+      <p>
+        Від зачистки основи до затирки швів: кожен етап, матеріал і час висихання. Нижче:
+        калькулятор із кошторисом, порядок ремонту та 16 інтер’єрів із фото й кресленнями.
+      </p>
+      <a class="btn" href="#tech">Дивитись технології</a>
+    </div>
+    <div class="stats">
+      <div><b>6</b>видів робіт</div>
+      <div><b>7</b>етапів укладання</div>
+      <div><b>16</b>інтер’єрів із фото</div>
+    </div>
+  </div>
+
+  <section id="tech">
+    <h2>Технології поетапно</h2>
+    <p class="lead">
+      Обери вид робіт і натискай етапи по черзі: для кожного є матеріали, час і типова помилка.
+    </p>
+    <div class="tabs" id="workTabs"></div>
+    <div>
+      <div>
+        <div class="bar"><i id="stageProgress"></i></div>
+        <div id="stageList"></div>
+        <button class="btn g" id="resetStages">Почати спочатку</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <h2>Порядок ремонту</h2>
+    <p class="lead">Відмічай виконані етапи: прогрес зберігається в браузері.</p>
+    <div class="bar"><i id="repairProgress"></i></div>
+    <p id="repairCount"></p>
+    <div id="repairList"></div>
+    <button class="btn g" id="repairReset">Скинути</button>
+  </section>
+  <section id="calc">
+    <h2>Калькулятор матеріалів</h2>
+    <p class="lead">Орієнтовні норми: точні значення дивись на упаковці матеріалу.</p>
+    <div class="tabs" id="calcTabs"></div>
+    <div class="grid">
+      <div class="card" id="calcInputs"></div>
+      <div class="card">
+        <div id="calcResults"></div>
+        <p class="noprint"><button class="btn g" id="printButton" hidden>Друк / PDF</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="styles">
+    <h2>Стилі інтер’єру: креслення і реальне фото</h2>
+    <p class="lead">
+      Обери кімнату і стиль. Ліворуч креслення, праворуч результат. Де є реальне фото, показано
+      його, а креслення зроблено під нього.
+    </p>
+    <div class="tabs" id="roomTabs"></div>
+    <div class="tabs" id="styleTabs"></div>
+    <div class="pl" id="interiorView"></div>
+    <div class="sw" id="palette"></div>
+    <p id="styleNote" class="lead" style="margin-left: 0"></p>
+    <ul id="materialList" class="res"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Залишити заявку</h2>
+    <div class="card" style="max-width: 480px; margin-top: 18px">
+      <label>Ім’я<input id="nameInput" /></label>
+      <div class="err" id="nameError"></div>
+      <label>Телефон<input id="phoneInput" placeholder="+380..." /></label>
+      <div class="err" id="phoneError"></div>
+      <label>Пошта<input id="emailInput" type="email" placeholder="name@example.com" /></label>
+      <div class="err" id="emailError"></div>
+      <button class="btn" id="sendButton">Надіслати</button>
+      <p id="formMessage"></p>
+    </div>
+  </section>
+  <footer>
+    <div class="fg">
+      <div>
+        <h4>Шар за шаром</h4>
+        <p>Технології ремонту поетапно: від зачистки основи до фінішного шару.</p>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <p>Телефон: <a href="tel:+380441234567">+380 44 123 45 67</a></p>
+        <p>
+          E-mail: <a href="mailto:info@shar-za-sharom.example">info@shar-za-sharom.example</a>
+        </p>
+        <p>Адреса: м. Київ, вул. Будівельників, 12, офіс 4</p>
+      </div>
+      <div>
+        <h4>Графік роботи</h4>
+        <p>Пн–Пт: 9:00–18:00</p>
+        <p>Сб: 10:00–15:00</p>
+        <p>Нд: вихідний</p>
+      </div>
+    </div>
+    <div class="fb">© 2026 Шар за шаром</div>
+  </footer>
+
+  <script src="data/work-types.js"></script>
+  <script src="data/interiors.js"></script>
+  <script src="data/repair-steps.js"></script>
+  <script src="data/calc-types.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
